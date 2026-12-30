@@ -5,9 +5,11 @@ from __future__ import annotations
 import json
 import re
 import zipfile
+import zlib
 from pathlib import Path, PurePosixPath
-from typing import Optional
+from typing import BinaryIO, Callable, Optional
 
+from .streaming import AmbiguousRoot, Stream
 from .parser import ArchiveError, Conversation, LoadOptions, parse_chatgpt, parse_claude
 
 
@@ -28,23 +30,10 @@ def load(paths: list[str], options: Optional[LoadOptions] = None,
     merged: dict[str, Conversation] = {}
     seen: set[str] = set()
 
-    def consume(data: bytes, label: str) -> None:
-        if len(data) > limit:
-            raise ArchiveError(f"{label}: exceeds --max-mb {options.max_mb}")
-        try:
-            value = json.loads(data.decode("utf-8-sig"))
-        except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
-            raise ArchiveError(f"{label}: invalid JSON: {exc}") from exc
-        if isinstance(value, dict):
-            if "mapping" in value or "chat_messages" in value:
-                value = [value]
-            elif isinstance(value.get("conversations"), list):
-                value = value["conversations"]
-            else:
-                raise ArchiveError(f"{label}: unrecognized conversation export")
-        if not isinstance(value, list):
-            raise ArchiveError(f"{label}: expected a list of conversations")
-        for n, raw in enumerate(value, 1):
+    def consume(opener: Callable[[], BinaryIO], label: str) -> None:
+        undo: dict[str, Optional[Conversation]] = {}
+
+        def add(n: int, raw: object, track: bool = True) -> None:
             if not isinstance(raw, dict):
                 raise ArchiveError(f"{label}: conversation {n} is not an object")
             if "mapping" in raw:
@@ -54,8 +43,43 @@ def load(paths: list[str], options: Optional[LoadOptions] = None,
             else:
                 raise ArchiveError(f"{label}: conversation {n} is neither ChatGPT nor Claude format")
             old = merged.get(conv.key)
+            if track and conv.key not in undo:
+                undo[conv.key] = old
             if old is None or conv.updated >= old.updated:
                 merged[conv.key] = conv
+
+        warning_count = len(warnings)
+        try:
+            with opener() as f:
+                stream = Stream(f, label, limit, options.max_mb)
+                for n, raw in enumerate(stream.conversations(), 1):
+                    add(n, raw)
+        except AmbiguousRoot:
+            # Unusual wrapper objects must be read completely to determine their meaning.
+            for key, old in undo.items():
+                if old is None:
+                    merged.pop(key, None)
+                else:
+                    merged[key] = old
+            warnings[:] = warnings[:warning_count]
+            with opener() as f:
+                data = f.read(limit + 1)
+            if len(data) > limit:
+                raise ArchiveError(f"{label}: exceeds --max-mb {options.max_mb}")
+            try:
+                value = json.loads(data.decode("utf-8-sig"))
+            except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
+                raise ArchiveError(f"{label}: invalid JSON: {exc}") from exc
+            if "mapping" in value or "chat_messages" in value:
+                values = [value]
+            elif isinstance(value.get("conversations"), list):
+                values = value["conversations"]
+            else:
+                raise ArchiveError(f"{label}: unrecognized conversation export")
+            for n, raw in enumerate(values, 1):
+                add(n, raw, track=False)
+        except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
+            raise ArchiveError(f"{label}: invalid JSON: {exc}") from exc
 
     def read_zip(path: Path) -> None:
         try:
@@ -67,9 +91,8 @@ def load(paths: list[str], options: Optional[LoadOptions] = None,
                     label = f"{path}!{info.filename}"
                     if info.file_size > limit:
                         raise ArchiveError(f"{label}: exceeds --max-mb {options.max_mb}")
-                    with z.open(info) as f:
-                        consume(f.read(limit + 1), label)
-        except (zipfile.BadZipFile, RuntimeError, NotImplementedError) as exc:
+                    consume(lambda info=info: z.open(info), label)
+        except (zipfile.BadZipFile, RuntimeError, NotImplementedError, zlib.error, EOFError) as exc:
             raise ArchiveError(f"{path}: cannot read ZIP: {exc}") from exc
 
     for name in paths:
@@ -93,8 +116,7 @@ def load(paths: list[str], options: Optional[LoadOptions] = None,
             if zipfile.is_zipfile(p):
                 read_zip(p)
             else:
-                with p.open("rb") as f:
-                    consume(f.read(limit + 1), str(p))
+                consume(lambda p=p: p.open("rb"), str(p))
     # Remove repeated warnings while preserving their order.
     warnings[:] = list(dict.fromkeys(warnings))
     return sorted(merged.values(), key=lambda c: (c.created, c.provider, c.id), reverse=True)

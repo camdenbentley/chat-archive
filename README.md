@@ -193,7 +193,7 @@ Exit codes are **0** for success and **2** for errors.
 - System and hidden messages are omitted. Images and attachments appear as placeholders; binary attachments are not copied.
 - Overlapping exports are deduplicated by provider and conversation ID. The most recently updated version wins.
 - All displayed dates are UTC.
-- Search loads conversations into memory, so very large exports require enough memory to hold their parsed data.
+- JSON files and ZIP members are decoded one conversation at a time, reducing memory use for large exports. Normalized conversations are still kept in memory for merging and searching.
 - The tool reads the main conversation data formats documented by existing exports. Providers may change their export formats; unsupported data produces an error or is left out rather than being treated as ordinary dialogue.
 - Exported archives contain private conversations. Store them accordingly.
 
