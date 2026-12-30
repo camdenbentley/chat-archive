@@ -1,6 +1,6 @@
 # chat-archive
 
-Turn your ChatGPT and Claude data exports into one private, searchable archive. Read the original ZIP downloads directly, search across both services, export Markdown for Obsidian, browse an offline HTML viewer, or prepare a conversation to continue in another assistant.
+Turn your ChatGPT, Claude and Gemini data exports into one private, searchable archive. Read the original ZIP downloads directly, search across both services, export Markdown for Obsidian, browse an offline HTML viewer, or prepare a conversation to continue in another assistant.
 
 The tool is written in Python, uses only the standard library, and never sends conversations over the network.
 
@@ -39,7 +39,20 @@ Each input can be:
 - an extracted directory, searched recursively for conversation files;
 - an individual **.json** file.
 
-In ZIP archives and directories, the tool reads **conversations.json** and split files such as **conversations-000.json**. Other account files, such as user profiles, are ignored.
+In ZIP archives and directories, the tool reads **conversations.json**, split files such as **conversations-000.json**, and Google Takeout **MyActivity.json** files. Other account files, such as user profiles, are ignored.
+
+### Google Gemini
+
+In [Google Takeout](https://takeout.google.com/), select **My Activity**, choose **Gemini Apps**, and set the activity format to **JSON**. Pass the ZIP file or the extracted directory directly:
+
+```bash
+chat-archive list ~/Downloads/takeout.zip --provider gemini
+chat-archive show gemini-launch examples/gemini-MyActivity.json --include-branches
+```
+
+The usual file is **Takeout/My Activity/Gemini Apps/MyActivity.json**. If your Google account language gives the file a different name, pass that JSON file directly. HTML Takeout exports are not supported.
+
+Gemini records are grouped by their conversation link and sorted chronologically. Older records without a conversation link become separate conversations. The first response is the main answer; additional generated answers are available with **--include-branches**. HTML responses are converted to readable Markdown, and uploaded or generated files are shown as attachment placeholders. Other Google services in the same activity file are ignored. Overlapping Gemini exports are combined, removing duplicate activity records.
 
 ## Quick start
 
@@ -157,7 +170,7 @@ Place shared options after the command name.
 
 | Option | Default | Description |
 | --- | --- | --- |
-| --provider chatgpt or claude | Both | Include only one provider |
+| --provider chatgpt, claude or gemini | All | Include only one provider |
 | --since DATE | None | Created on or after this UTC date, YYYY-MM-DD |
 | --until DATE | None | Created on or before this UTC date, YYYY-MM-DD |
 | --title TEXT | None | Case-insensitive title substring |

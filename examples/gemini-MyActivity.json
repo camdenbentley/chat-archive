@@ -1,0 +1,47 @@
+[
+  {
+    "header": "Gemini Apps",
+    "title": "Prompted Can you make that shorter?",
+    "time": "2026-12-26T12:02:00.000Z",
+    "products": [
+      "Gemini Apps"
+    ],
+    "details": [
+      {
+        "url": "https://gemini.google.com/app/gemini-launch"
+      }
+    ],
+    "safeHtmlItem": [
+      {
+        "html": "<p>Our new collection launches on Friday.</p>"
+      }
+    ]
+  },
+  {
+    "header": "Gemini Apps",
+    "title": "Prompted Write an announcement for our new collection.",
+    "time": "2026-12-26T12:00:00.000Z",
+    "products": [
+      "Gemini Apps"
+    ],
+    "details": [
+      {
+        "url": "https://gemini.google.com/app/gemini-launch"
+      }
+    ],
+    "safeHtmlItem": [
+      {
+        "html": "<p>We are <strong>excited</strong> to announce our new collection, launching this Friday.</p>"
+      },
+      {
+        "html": "<p>Meet the new collection this Friday.</p>"
+      }
+    ],
+    "subtitles": [
+      {
+        "name": "brief.pdf",
+        "url": "brief.pdf"
+      }
+    ]
+  }
+]

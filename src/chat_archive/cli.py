@@ -29,13 +29,13 @@ def nonnegative(value: str) -> int:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="chat-archive",
-        description="Search, read, export, and continue ChatGPT and Claude conversations offline.",
+        description="Search, read, export, and continue ChatGPT, Claude and Gemini conversations offline.",
     )
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = p.add_subparsers(dest="command", required=True)
 
     common = argparse.ArgumentParser(add_help=False)
-    common.add_argument("--provider", choices=["chatgpt", "claude"], help="include only this provider")
+    common.add_argument("--provider", choices=["chatgpt", "claude", "gemini"], help="include only this provider")
     common.add_argument("--since", metavar="DATE", help="conversations created on or after YYYY-MM-DD (UTC)")
     common.add_argument("--until", metavar="DATE", help="conversations created on or before YYYY-MM-DD (UTC)")
     common.add_argument("--title", metavar="TEXT", help="case-insensitive title substring")

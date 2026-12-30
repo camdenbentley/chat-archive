@@ -12,7 +12,7 @@ from typing import Optional
 
 from .parser import ArchiveError, Conversation, Message
 
-PROVIDER_NAMES = {"chatgpt": "ChatGPT", "claude": "Claude"}
+PROVIDER_NAMES = {"chatgpt": "ChatGPT", "claude": "Claude", "gemini": "Gemini"}
 ROLE_NAMES = {"user": "You", "assistant": "Assistant", "tool": "Tool",
               "thinking": "Thinking", "internal": "Internal", "branch": "Alternative branch"}
 

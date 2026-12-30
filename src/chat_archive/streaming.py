@@ -7,6 +7,7 @@ import json
 import re
 from typing import Any, BinaryIO, Iterator
 
+from .gemini import is_activity
 from .parser import ArchiveError
 
 CHUNK_SIZE = 64 * 1024
@@ -170,7 +171,7 @@ class Stream:
             if ambiguous:
                 raise AmbiguousRoot()
             if not wrapper:
-                if single:
+                if single or is_activity(root):
                     yield root
                 else:
                     raise ArchiveError(f"{self.label}: unrecognized conversation export")

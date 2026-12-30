@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chat-archive"
-version = "0.1.0"
+version = "0.2.0"
 description = "Search, browse, and export ChatGPT and Claude conversations offline as Markdown, HTML, or JSONL, and create prompts to continue a conversation elsewhere."
 readme = "README.md"
 license = { text = "MIT" }
