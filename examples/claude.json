@@ -1,0 +1,38 @@
+[
+  {
+    "uuid": "claude-packaging",
+    "name": "Packaging ideas",
+    "created_at": "2026-12-24T15:00:00Z",
+    "updated_at": "2026-12-24T15:02:00Z",
+    "chat_messages": [
+      {
+        "uuid": "c1",
+        "sender": "human",
+        "created_at": "2026-12-24T15:00:00Z",
+        "text": "Suggest recyclable packaging for a small online store.",
+        "content": [
+          {
+            "type": "text",
+            "text": "Suggest recyclable packaging for a small online store."
+          }
+        ]
+      },
+      {
+        "uuid": "c2",
+        "sender": "assistant",
+        "created_at": "2026-12-24T15:02:00Z",
+        "text": "Use recycled cardboard mailers and paper tape.",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Consider small ecommerce packaging."
+          },
+          {
+            "type": "text",
+            "text": "Use recycled cardboard mailers and paper tape."
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,133 @@
+[
+  {
+    "id": "gpt-shipping",
+    "title": "Holiday shipping plan",
+    "create_time": 1797847200,
+    "update_time": 1797847320,
+    "current_node": "n2",
+    "default_model_slug": "example-model",
+    "mapping": {
+      "root": {
+        "id": "root",
+        "parent": null,
+        "children": [
+          "n1"
+        ],
+        "message": null
+      },
+      "n1": {
+        "id": "n1",
+        "parent": "root",
+        "children": [
+          "n2",
+          "n3"
+        ],
+        "message": {
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1797847200,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "How should I communicate holiday shipping deadlines to customers?"
+            ]
+          },
+          "metadata": {}
+        }
+      },
+      "n2": {
+        "id": "n2",
+        "parent": "n1",
+        "children": [],
+        "message": {
+          "author": {
+            "role": "assistant"
+          },
+          "create_time": 1797847260,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Add the holiday shipping deadline to your homepage, product pages, and order confirmation email."
+            ]
+          },
+          "metadata": {}
+        }
+      },
+      "n3": {
+        "id": "n3",
+        "parent": "n1",
+        "children": [],
+        "message": {
+          "author": {
+            "role": "assistant"
+          },
+          "create_time": 1797847380,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "An alternative is to send customers a dedicated shipping reminder."
+            ]
+          },
+          "metadata": {}
+        }
+      }
+    }
+  },
+  {
+    "id": "gpt-sql",
+    "title": "Practice SQL",
+    "create_time": 1797588000,
+    "update_time": 1797588120,
+    "current_node": "n2",
+    "default_model_slug": "example-model",
+    "mapping": {
+      "root": {
+        "id": "root",
+        "parent": null,
+        "children": [
+          "n1"
+        ],
+        "message": null
+      },
+      "n1": {
+        "id": "n1",
+        "parent": "root",
+        "children": [
+          "n2"
+        ],
+        "message": {
+          "author": {
+            "role": "user"
+          },
+          "create_time": 1797588000,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Show me how to count rows in SQLite."
+            ]
+          },
+          "metadata": {}
+        }
+      },
+      "n2": {
+        "id": "n2",
+        "parent": "n1",
+        "children": [],
+        "message": {
+          "author": {
+            "role": "assistant"
+          },
+          "create_time": 1797588060,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Use `SELECT COUNT(*) FROM products;` to count the rows in a table."
+            ]
+          },
+          "metadata": {}
+        }
+      }
+    }
+  }
+]

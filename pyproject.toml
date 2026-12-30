@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chat-archive"
+version = "0.1.0"
+description = "Search, browse, and export ChatGPT and Claude conversations offline as Markdown, HTML, or JSONL, and create prompts to continue a conversation elsewhere."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Camden Bentley" }]
+requires-python = ">=3.9"
+keywords = ["chatgpt","claude","archive","markdown","search","obsidian","offline"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/camdenbentley/chat-archive"
+Issues = "https://github.com/camdenbentley/chat-archive/issues"
+
+[project.scripts]
+chat-archive = "chat_archive.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
